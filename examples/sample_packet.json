@@ -1,0 +1,91 @@
+{
+  "schema": "candle-signal/v1",
+  "event": "LONG_SETUP",
+  "symbol": "BINANCE:BTCUSDT.P",
+  "timeframe": "60",
+  "time": "2026-12-12T14:00:00Z",
+  "state_code": "CSIG|BTCUSDT.P|60|TREND_UP|L86|S0|LONG:ACTIVE",
+  "candle": {
+    "open": 103912.4,
+    "high": 104688.0,
+    "low": 103840.1,
+    "close": 104602.7,
+    "volume": 1699.5,
+    "direction": "bull",
+    "body_pct": 81.4,
+    "upper_wick_pct": 10.1,
+    "lower_wick_pct": 8.5,
+    "range_atr": 1.38,
+    "close_position_pct": 89.9,
+    "gap_pct": -0.003,
+    "closed_above_prev_high": true,
+    "closed_below_prev_low": false,
+    "pattern": "BULLISH_ENGULFING"
+  },
+  "recent_candles": [
+    { "bars_ago": 4, "o": 103420.0, "h": 103880.6, "l": 103355.2, "c": 103802.9, "v": 1812.4, "dir": "bull", "body_pct": 72.9, "range_atr": 0.87, "pattern": "NONE" },
+    { "bars_ago": 3, "o": 103802.9, "h": 104155.0, "l": 103690.3, "c": 104088.1, "v": 1640.2, "dir": "bull", "body_pct": 61.4, "range_atr": 0.77, "pattern": "NONE" },
+    { "bars_ago": 2, "o": 104088.1, "h": 104310.8, "l": 103960.0, "c": 104180.2, "v": 1402.9, "dir": "bull", "body_pct": 26.3, "range_atr": 0.58, "pattern": "NONE" },
+    { "bars_ago": 1, "o": 104180.2, "h": 104260.5, "l": 103805.7, "c": 103915.0, "v": 2105.6, "dir": "bear", "body_pct": 58.3, "range_atr": 0.75, "pattern": "BEARISH_ENGULFING" },
+    { "bars_ago": 0, "o": 103912.4, "h": 104688.0, "l": 103840.1, "c": 104602.7, "v": 1699.5, "dir": "bull", "body_pct": 81.4, "range_atr": 1.38, "pattern": "BULLISH_ENGULFING" }
+  ],
+  "regime": "TREND_UP",
+  "trend": {
+    "ema_fast": 103980.5,
+    "ema_mid": 103410.2,
+    "ema_slow": 101866.9,
+    "stack": "BULLISH",
+    "slow_slope": "RISING",
+    "htf": "240",
+    "htf_bias": "UP"
+  },
+  "momentum": {
+    "rsi": 62.84,
+    "macd_hist": 48.213,
+    "macd_hist_rising": true
+  },
+  "strength": {
+    "adx": 26.41,
+    "di_plus": 27.9,
+    "di_minus": 16.2
+  },
+  "volatility": {
+    "atr": 612.4,
+    "atr_percentile": 58
+  },
+  "volume": {
+    "relative": 0.94
+  },
+  "structure": {
+    "bias": "BULLISH",
+    "event": "BREAK_UP",
+    "last_swing_high": 104420.0,
+    "last_swing_low": 103355.2
+  },
+  "levels": {
+    "prev_day_high": 106420.0,
+    "prev_day_low": 102940.5,
+    "vwap": 104012.8
+  },
+  "scores": {
+    "long": 86,
+    "short": 0,
+    "threshold": 70,
+    "long_factors": { "trend": 20, "momentum": 20, "strength": 20, "volume": 6, "htf": 20 },
+    "short_factors": { "trend": 0, "momentum": 0, "strength": 0, "volume": 0, "htf": 0 }
+  },
+  "trade": {
+    "side": "LONG",
+    "status": "ACTIVE",
+    "entry": 104602.7,
+    "stop": 103684.1,
+    "target_1": 105980.6,
+    "target_2": 107358.5,
+    "bars_since_entry": 0
+  },
+  "last_setup": {
+    "side": "LONG",
+    "bars_ago": 0
+  }
+}
+

@@ -1,0 +1,7 @@
+packets/
+signals/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+# Local packet output, caches, and editor files.
