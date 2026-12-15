@@ -18,6 +18,7 @@ Instructions for coding agents working in this repository.
 - Never place, modify or cancel orders, and never connect to a broker or exchange account. This project produces paper analysis only.
 - Never invent prices or levels. Every number comes from a packet or from the user's rules.
 - Never commit `packets/`, `signals/`, API keys or webhook tokens.
+- For measurable paper results, prefer `python3 examples/run_backtest.py` (deterministic scoring). Do not present backtest fixture numbers as live performance.
 
 ## When the user asks you to change the code
 

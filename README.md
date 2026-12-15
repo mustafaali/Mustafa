@@ -25,6 +25,7 @@ This repository adapts the MIT upstream [tradingview-indicator-for-GPT-6.3-ASTRA
 2. **Webhook receiver** ([examples/webhook_receiver.py](examples/webhook_receiver.py)) — accepts TradingView alert JSON, stores packets, no third-party installs.
 3. **Signal agent** ([examples/signal_agent.py](examples/signal_agent.py) + [agent/SIGNAL_PROMPT.md](agent/SIGNAL_PROMPT.md)) — returns LONG / SHORT / WAIT / SKIP with entry, stop, targets, size, invalidation, failure reasons via OpenAI Responses API (`OPENAI_API_KEY`).
 4. **Sample packet** ([examples/sample_packet.json](examples/sample_packet.json)) for dry-run without TradingView.
+5. **Paper backtest** ([examples/run_backtest.py](examples/run_backtest.py) + [backtest/](backtest/)) — deterministic replay of the indicator scoring rules on OHLCV (no LLM, no live orders).
 
 Full field list: [docs/PACKET_SCHEMA.md](docs/PACKET_SCHEMA.md) · Rules: [docs/SPECIFICATION.md](docs/SPECIFICATION.md)
 
@@ -142,21 +143,79 @@ Five factors × 20 points = 100. A **setup** fires when a score crosses **70** o
 
 ---
 
+## Paper backtest
+
+Measure the **rule-based** long/short scores and ATR risk map on historical (or fixture) OHLCV before any real money. This path does **not** call an LLM and does **not** place orders.
+
+### One command (sample fixture)
+
+```bash
+python3 examples/run_backtest.py
+```
+
+Default input: [examples/fixtures/sample_ohlcv.csv](examples/fixtures/sample_ohlcv.csv) (synthetic 1h bars, deterministic). Optional JSON dump:
+
+```bash
+python3 examples/run_backtest.py --json-out /tmp/backtest_report.json
+```
+
+### Sample fixture results (re-run to confirm)
+
+| Metric | Value |
+|---|---|
+| Trades | 9 |
+| Win rate | 66.67% |
+| Avg R | 1.67 |
+| Total R | 15.0 |
+| Profit factor | 6.0 |
+| Max drawdown | 2.0 R |
+| Equity end | 15.0 R |
+
+### Assumptions
+
+- Entry at the **signal bar close** (same as the Pine trade tracker).
+- On later bars, **stop is checked before targets** (conservative).
+- PnL in **R multiples**; equity starts at 0R.
+- Default **fees/slippage = 0** (`--fee-bps` to stress-test).
+- No partial take-profit: T1 is status only; exit is stop, T2, opposite flip, or end of data.
+- Higher-timeframe bias from `--htf-factor` aggregates (default 4 = 1h→4h).
+
+### Your own data
+
+CSV columns: `time,open,high,low,close,volume` (`time`/`volume` optional but recommended).
+
+```bash
+python3 examples/run_backtest.py \
+  --csv path/to/ohlcv.csv \
+  --symbol BINANCE:BTCUSDT \
+  --timeframe 60 \
+  --threshold 70 \
+  --htf-factor 4 \
+  --fee-bps 2
+```
+
+“Paper” means analysis only: use these numbers to decide whether the rules deserve more work, not as a green light for live size.
+
+---
+
 ## Repository layout
 
 ```
 ├── candle-signal-indicator.pine   Pine Script v6 indicator
 ├── AGENTS.md                      agent instructions
 ├── NOTICE                         MIT attribution to upstream
+├── backtest/                      deterministic scoring + replay engine
 ├── agent/SIGNAL_PROMPT.md         system prompt for the LLM
 ├── agent/signal.schema.json       structured signal output schema
 ├── docs/PACKET_SCHEMA.md          packet field reference
 ├── docs/SPECIFICATION.md          calculations and rules
 ├── examples/webhook_receiver.py   local webhook (stdlib only)
 ├── examples/signal_agent.py       LLM agent (stdlib only)
+├── examples/run_backtest.py       one-command paper backtest
+├── examples/fixtures/sample_ohlcv.csv
 ├── examples/sample_packet.json    example candle packet
 ├── examples/sample_signal.json    example signal
-├── tests/                         consistency tests
+├── tests/                         consistency + backtest tests
 └── LICENSE                        MIT
 ```
 
