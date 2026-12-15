@@ -1,5 +1,6 @@
 packets/
 signals/
+backtest_results/
 __pycache__/
 *.pyc
 .env

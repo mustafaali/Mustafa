@@ -26,6 +26,7 @@ This repository adapts the MIT upstream [tradingview-indicator-for-GPT-6.3-ASTRA
 3. **Signal agent** ([examples/signal_agent.py](examples/signal_agent.py) + [agent/SIGNAL_PROMPT.md](agent/SIGNAL_PROMPT.md)) — returns LONG / SHORT / WAIT / SKIP with entry, stop, targets, size, invalidation, failure reasons via OpenAI Responses API (`OPENAI_API_KEY`).
 4. **Sample packet** ([examples/sample_packet.json](examples/sample_packet.json)) for dry-run without TradingView.
 5. **Paper backtest** ([examples/run_backtest.py](examples/run_backtest.py) + [backtest/](backtest/)) — deterministic replay of the indicator scoring rules on OHLCV (no LLM, no live orders).
+6. **Backtest dashboard** ([examples/dashboard_server.py](examples/dashboard_server.py) + [dashboard/](dashboard/)) — local web UI for metrics, equity curve, and trades.
 
 Full field list: [docs/PACKET_SCHEMA.md](docs/PACKET_SCHEMA.md) · Rules: [docs/SPECIFICATION.md](docs/SPECIFICATION.md)
 
@@ -196,6 +197,18 @@ python3 examples/run_backtest.py \
 
 “Paper” means analysis only: use these numbers to decide whether the rules deserve more work, not as a green light for live size.
 
+### Web dashboard
+
+One command:
+
+```bash
+python3 examples/dashboard_server.py
+```
+
+Open **http://127.0.0.1:8765/** — summary metrics, equity curve, and trade list. Click **Run backtest** to recompute (defaults to the sample fixture). Last run is saved under `backtest_results/` (gitignored).
+
+Optional: `--host 0.0.0.0 --port 8765` if you need another bind address.
+
 ---
 
 ## Repository layout
@@ -205,6 +218,7 @@ python3 examples/run_backtest.py \
 ├── AGENTS.md                      agent instructions
 ├── NOTICE                         MIT attribution to upstream
 ├── backtest/                      deterministic scoring + replay engine
+├── dashboard/                     static UI for paper backtest results
 ├── agent/SIGNAL_PROMPT.md         system prompt for the LLM
 ├── agent/signal.schema.json       structured signal output schema
 ├── docs/PACKET_SCHEMA.md          packet field reference
@@ -212,6 +226,7 @@ python3 examples/run_backtest.py \
 ├── examples/webhook_receiver.py   local webhook (stdlib only)
 ├── examples/signal_agent.py       LLM agent (stdlib only)
 ├── examples/run_backtest.py       one-command paper backtest
+├── examples/dashboard_server.py   local backtest dashboard server
 ├── examples/fixtures/sample_ohlcv.csv
 ├── examples/sample_packet.json    example candle packet
 ├── examples/sample_signal.json    example signal
