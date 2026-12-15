@@ -154,23 +154,37 @@ Measure the **rule-based** long/short scores and ATR risk map on historical (or 
 python3 examples/run_backtest.py
 ```
 
-Default input: [examples/fixtures/sample_ohlcv.csv](examples/fixtures/sample_ohlcv.csv) (synthetic 1h bars, deterministic). Optional JSON dump:
+Default input: [examples/fixtures/sample_ohlcv.csv](examples/fixtures/sample_ohlcv.csv) — **BTC-USD 1h** from Yahoo Finance (~12 months). Source notes: [examples/fixtures/sample_ohlcv.SOURCE.md](examples/fixtures/sample_ohlcv.SOURCE.md). Refresh with:
+
+```bash
+python3 examples/fetch_sample_ohlcv.py --range 1y
+```
+
+Optional JSON dump:
 
 ```bash
 python3 examples/run_backtest.py --json-out /tmp/backtest_report.json
 ```
 
+### Sample fixture window (default)
+
+| Field | Value |
+|---|---|
+| Symbol / TF | BTC-USD · 60 (1h) |
+| Bars | 8759 |
+| UTC range | 2025-12-15T13:00:00Z → 2026-12-15T12:00:00Z |
+
 ### Sample fixture results (re-run to confirm)
 
 | Metric | Value |
 |---|---|
-| Trades | 9 |
-| Win rate | 66.67% |
-| Avg R | 1.67 |
-| Total R | 15.0 |
-| Profit factor | 6.0 |
-| Max drawdown | 2.0 R |
-| Equity end | 15.0 R |
+| Trades | 304 |
+| Win rate | 24.67% |
+| Avg R | −0.001 |
+| Total R | −0.30 |
+| Profit factor | 0.999 |
+| Max drawdown | 19.0 R |
+| Equity end | −0.30 R |
 
 ### Assumptions
 
@@ -183,17 +197,19 @@ python3 examples/run_backtest.py --json-out /tmp/backtest_report.json
 
 ### Your own data
 
-CSV columns: `time,open,high,low,close,volume` (`time`/`volume` optional but recommended).
+CSV columns: `time,open,high,low,close,volume` (`time`/`volume` optional but recommended). Drop any CSV under `examples/fixtures/` (or pass `--csv`) and point the CLI/dashboard at it.
 
 ```bash
 python3 examples/run_backtest.py \
   --csv path/to/ohlcv.csv \
-  --symbol BINANCE:BTCUSDT \
+  --symbol BTC-USD \
   --timeframe 60 \
   --threshold 70 \
   --htf-factor 4 \
   --fee-bps 2
 ```
+
+On the dashboard, the CSV dropdown lists the default fixture; for another file, run the CLI with `--csv` or place a file in-repo and POST `/api/run` with that relative path.
 
 “Paper” means analysis only: use these numbers to decide whether the rules deserve more work, not as a green light for live size.
 
@@ -226,8 +242,10 @@ Optional: `--host 0.0.0.0 --port 8765` if you need another bind address.
 ├── examples/webhook_receiver.py   local webhook (stdlib only)
 ├── examples/signal_agent.py       LLM agent (stdlib only)
 ├── examples/run_backtest.py       one-command paper backtest
+├── examples/fetch_sample_ohlcv.py refresh wider BTC-USD 1h fixture
 ├── examples/dashboard_server.py   local backtest dashboard server
 ├── examples/fixtures/sample_ohlcv.csv
+├── examples/fixtures/sample_ohlcv.SOURCE.md
 ├── examples/sample_packet.json    example candle packet
 ├── examples/sample_signal.json    example signal
 ├── tests/                         consistency + backtest tests

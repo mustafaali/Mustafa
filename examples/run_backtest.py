@@ -31,7 +31,7 @@ DEFAULT_CSV = ROOT / "examples" / "fixtures" / "sample_ohlcv.csv"
 def main() -> None:
     p = argparse.ArgumentParser(description="Paper backtest Candle Signal scoring rules on OHLCV CSV.")
     p.add_argument("--csv", type=Path, default=DEFAULT_CSV, help="OHLCV CSV with open,high,low,close[,volume,time]")
-    p.add_argument("--symbol", default="FIXTURE:SAMPLE")
+    p.add_argument("--symbol", default="BTC-USD")
     p.add_argument("--timeframe", default="60")
     p.add_argument("--threshold", type=int, default=70)
     p.add_argument("--htf-factor", type=int, default=4, help="chart bars per higher-timeframe bar")

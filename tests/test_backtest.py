@@ -49,7 +49,9 @@ class TestFixtureBacktest(unittest.TestCase):
 
     def test_fixture_exists_and_has_bars(self):
         self.assertTrue(FIXTURE.is_file())
-        self.assertGreaterEqual(len(self.bars), 200)
+        # Wider history for strategy work: at least ~6 months of 1h bars
+        self.assertGreaterEqual(len(self.bars), 4000)
+        self.assertTrue((ROOT / "examples" / "fixtures" / "sample_ohlcv.SOURCE.md").is_file())
 
     def test_produces_trades_and_metrics(self):
         m = self.result.metrics

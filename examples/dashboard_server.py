@@ -89,7 +89,7 @@ def execute_backtest(body: dict) -> dict:
         fee_bps=float(body.get("fee_bps", 0) or 0),
         htf_factor=int(body.get("htf_factor", 4)),
         block_high_vol=not bool(body.get("allow_high_vol", False)),
-        symbol=str(body.get("symbol") or "FIXTURE:SAMPLE"),
+        symbol=str(body.get("symbol") or "BTC-USD"),
         timeframe=str(body.get("timeframe") or "60"),
     )
     result = run_backtest(load_ohlcv_csv(csv_path), cfg)
