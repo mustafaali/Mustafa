@@ -1,0 +1,28 @@
+{
+  "symbol": "BINANCE:BTCUSDT.P",
+  "timeframe": "60",
+  "packet_time": "2026-12-12T14:00:00Z",
+  "decision": "LONG",
+  "confidence": 71,
+  "entry": 104602.7,
+  "stop": 103684.1,
+  "target_1": 105980.6,
+  "target_2": 107358.5,
+  "risk_reward_t2": 3.0,
+  "position_size_units": 0.108,
+  "risk_amount": 99.21,
+  "candle_read": "Three steady higher closes, a bearish engulfing shakeout that held above the 103355.2 swing low, then a bullish engulfing candle that closed at 90% of its range and above the 104420.0 swing high.",
+  "reasons": [
+    "Regime TREND_UP: EMA 20 > 50 > 200, the 200 EMA is rising and ADX is 26.4",
+    "Long score 86 crossed the 70 threshold: trend, momentum, strength and 4h bias all maxed",
+    "Structure BREAK_UP above the 104420.0 swing high on a bullish engulfing candle"
+  ],
+  "concerns": [
+    "Relative volume is 0.94x: the breakout candle came on below-average volume",
+    "Target 2 at 107358.5 sits above the 106420.0 previous day high, which may cap the move"
+  ],
+  "invalidation": "A 1h close back below 104420.0 (the broken swing high) or a touch of the 103684.1 stop",
+  "why_this_could_fail": "Low volume breakouts often get retested. A close back under 104420.0 would turn this into a failed breakout.",
+  "next_check": "Re-evaluate on the next packet; move the stop to entry if target 1 is hit"
+}
+

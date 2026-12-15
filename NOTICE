@@ -1,0 +1,22 @@
+Candle Signal (paper-trading stack)
+===================================
+
+This repository adapts open-source work originally published under the MIT License as:
+
+  tradingview-indicator-for-GPT-6.3-ASTRA
+  https://github.com/roan-maverick/tradingview-indicator-for-GPT-6.3-ASTRA
+  Copyright (c) 2026 roan-maverick
+
+Related specification / fork referenced during adaptation:
+
+  tradingview-indicator-for-ai-agents
+  https://github.com/roan-maverick/tradingview-indicator-for-ai-agents
+
+Marketing names from the upstream project (for example "GPT-6.3 Astra") were renamed
+here to the neutral product label "Candle Signal". Packet schema id is
+`candle-signal/v1` (adapted from upstream `gpt-6.3-astra/v1`).
+
+Modifications and packaging for this repository:
+  Copyright (c) 2026 Mustafa Ali / contributors to github.com/mustafaali/Mustafa
+
+The original MIT license text is in LICENSE.
